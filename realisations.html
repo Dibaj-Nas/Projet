@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez nos réalisations électriques : installations, rénovations, mises en conformité. HM SASU à Saran (45).">
+    <title>Nos Réalisations - HM SASU | Électricien Saran (45)</title>
+    <link rel="stylesheet" href="style/style.css">
+    <style>
+        .page-header { background: var(--gradient-primary); padding: 10rem 0 5rem; text-align: center; color: var(--white); position: relative; overflow: hidden; }
+        .page-header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(212,175,55,0.1)" stroke-width="0.5"/></svg>'); background-size: 100px 100px; }
+        .page-header h1 { font-size: 3rem; position: relative; z-index: 1; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; margin-top: 1rem; position: relative; z-index: 1; }
+
+        .filter-buttons { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .filter-btn { padding: 0.8rem 1.5rem; border: 2px solid var(--primary); background: transparent; color: var(--primary); border-radius: 50px; cursor: pointer; font-weight: 600; transition: var(--transition); }
+        .filter-btn:hover, .filter-btn.active { background: var(--primary); color: var(--white); }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+        .gallery-item { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-soft); transition: var(--transition); }
+        .gallery-item:hover { transform: translateY(-10px); box-shadow: var(--shadow-medium); }
+        .gallery-image { height: 250px; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 4rem; position: relative; overflow: hidden; }
+        .gallery-image::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 100%); }
+        .gallery-content { padding: 2rem; }
+        .gallery-content h3 { color: var(--primary); margin-bottom: 0.5rem; }
+        .gallery-content .category { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem; display: block; }
+        .gallery-content p { color: var(--gray); margin-bottom: 1rem; }
+        .gallery-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .tag { background: var(--light); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: var(--gray); }
+
+        .testimonials-section { background: var(--light); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .testimonial-card { background: var(--white); padding: 2.5rem; border-radius: 20px; box-shadow: var(--shadow-soft); position: relative; }
+        .testimonial-card::before { content: '"'; position: absolute; top: 20px; left: 20px; font-size: 4rem; color: var(--accent); opacity: 0.3; font-family: serif; }
+        .testimonial-text { color: var(--gray); font-style: italic; margin-bottom: 1.5rem; line-height: 1.8; position: relative; z-index: 1; }
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+        .author-avatar { width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: bold; }
+        .author-info h4 { color: var(--primary); margin-bottom: 0.2rem; }
+        .author-info span { color: var(--gray); font-size: 0.9rem; }
+        .stars { color: var(--accent); margin-top: 0.5rem; }
+
+        .before-after-section { background: var(--white); }
+        .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem; }
+        .ba-item { text-align: center; }
+        .ba-images { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        .ba-image { height: 200px; background: var(--light); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gray); border: 2px dashed var(--gray); }
+        .ba-label { background: var(--primary); color: var(--white); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.8rem; display: inline-block; margin-bottom: 0.5rem; }
+        .ba-item h3 { color: var(--primary); margin-bottom: 0.5rem; }
+        .ba-item p { color: var(--gray); }
+
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .ba-grid { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">HM<span>SASU</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="realisations.html" class="active">Réalisations</a></li>
+                <li><a href="contact.html" class="cta-nav">Devis gratuit</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Nos Réalisations</h1>
+            <p>Projets récents et témoignages de nos clients satisfaits</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="filter-buttons animate-on-scroll">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="installation">Installation</button>
+                <button class="filter-btn" data-filter="renovation">Rénovation</button>
+                <button class="filter-btn" data-filter="conformite">Conformité</button>
+                <button class="filter-btn" data-filter="depannage">Dépannage</button>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item animate-on-scroll" data-category="installation">
+                    <div class="gallery-image">🏠</div>
+                    <div class="gallery-content">
+                        <span class="category">Installation neuve</span>
+                        <h3>Maison individuelle - Saran</h3>
+                        <p>Installation électrique complète pour une maison de 150m² comprenant tableau divisionnaire, éclairage LED, prises et préparation domotique.</p>
+                        <div class="gallery-tags">
+                            <span class="tag">Maison neuve</span>
+                            <span class="tag">150m²</span>
+                            <span class="tag">LED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item animate-on-scroll" data-category="renovation">
+                    <div class="gallery-image">🔨</div>
+                    <div class="gallery-content">
+                        <span class="category">Rénovation complète</span>
+                        <h3>Appartement Orléans</h3>
+                        <p>Rénovation totale de l'installation électrique d'un appartement ancien avec mise aux normes, remplacement du tableau et ajout de circuits.</p>
+                        <div class="gallery-tags">
+                            <span class="tag">Appartement</span>
+                            <span class="tag">Rénovation</span>
+                            <span class="tag">Mise aux normes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item animate-on-scroll" data-category="conformite">
+                    <div class="gallery-image">📋</div>
+                    <div class="gallery-content">
+                        <span class="category">Mise en conformité</span>
+                        <h3>Local commercial - Pithiviers</h3>
+                        <p>Diagnostic et remise aux normes NFC 15-100 d'un local commercial avec installation de protection différentielle et mise à la terre.</p>
+                        <div class="gallery-tags">
+                            <span class="tag">Commercial</span>
+                            <span class="tag">Consuel</span>
+                            <span class="tag">Sécurité</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item animate-on-scroll" data-category="installation">
+                    <div class="gallery-image">⚡</div>
+                    <div class="gallery-content">
+                        <span class="category">Courant faible</span>
+                        <h3>Système domotique - Orléans</h3>
+                        <p>Installation d'un système domotique complet avec éclairage connecté, volets roulants automatisés et thermostat intelligent.</p>
+                        <div class="gallery-tags">
+                            <span class="tag">Domotique</span>
+                            <span class="tag">Connecté</span>
+                            <span class="tag">Confort</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item animate-on-scroll" data-category="depannage">
+                    <div class="gallery-image">🔧</div>
+                    <div class="gallery-content">
+                        <span class="category">Dépannage urgent</span>
+                        <h3>Panne électrique - Saran</h3>
+                        <p>Intervention d'urgence pour une panne totale due à un court-circuit. Diagnostic, réparation et vérification de l'installation en 2h.</p>
+                        <div class="gallery-tags">
+                            <span class="tag">Urgence</span>
+                            <span class="tag">24/7</span>
+                            <span class="tag">Rapide</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item animate-on-scroll" data-category="installation">
+                    <div class="gallery-image">🔌</div>
+                    <div class="gallery-content">
+                        <span class="category">Borne de recharge</span>
+                        <h3>Installation VE - Saint-Jean-de-Braye</h3>
+                        <p>Installation d'une borne de recharge 7kW pour véhicule électrique en garage individuel avec passage de câble sécurisé.</p>
+                        <div class="gallery-tags">
+                            <span class="tag">VE</span>
+                            <span class="tag">Recharge</span>
+                            <span class="tag">Garage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="before-after-section section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Avant / Après</h2>
+                <p>Transformations réalisées par nos soins</p>
+            </div>
+            <div class="ba-grid">
+                <div class="ba-item animate-on-scroll">
+                    <div class="ba-images">
+                        <div class="ba-image">
+                            <span>Avant<br><small>(Ancien tableau)</small></span>
+                        </div>
+                        <div class="ba-image">
+                            <span>Après<br><small>(Nouveau tableau)</small></span>
+                        </div>
+                    </div>
+                    <span class="ba-label">Rénovation</span>
+                    <h3>Tableau électrique</h3>
+                    <p>Remplacement d'un tableau obsolète par un tableau moderne aux normes avec protection différentielle.</p>
+                </div>
+                <div class="ba-item animate-on-scroll">
+                    <div class="ba-images">
+                        <div class="ba-image">
+                            <span>Avant<br><small>(Éclairage halogène)</small></span>
+                        </div>
+                        <div class="ba-image">
+                            <span>Après<br><small>(LED encastrées)</small></span>
+                        </div>
+                    </div>
+                    <span class="ba-label">Éclairage</span>
+                    <h3>Modernisation LED</h3>
+                    <p>Transformation d'un éclairage énergivore en spots LED encastrés design et économiques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Témoignages clients</h2>
+                <p>Ce que nos clients disent de nous</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <p class="testimonial-text">Intervention rapide et professionnelle pour un dépannage urgent un dimanche soir. Problème résolu en moins d'une heure. Je recommande vivement HM SASU pour leur sérieux et leur réactivité.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ML</div>
+                        <div class="author-info">
+                            <h4>Marie L.</h4>
+                            <span>Particulier - Saran</span>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <p class="testimonial-text">Excellente prestation pour la rénovation complète de notre installation électrique. Devis respecté, travail soigné et propreté impeccable. Une entreprise sérieuse que je n'hésiterai pas à recontacter.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PD</div>
+                        <div class="author-info">
+                            <h4>Pierre D.</h4>
+                            <span>Propriétaire - Orléans</span>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <p class="testimonial-text">Installation de notre borne de recharge pour voiture électrique parfaite. Conseils avisés, installation propre et explications claires. Merci pour votre professionnalisme !</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SB</div>
+                        <div class="author-info">
+                            <h4>Sophie B.</h4>
+                            <span>Particulier - Saint-Jean-de-Braye</span>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HM SASU</h3>
+                    <p>Votre électricien professionnel à Saran (45).<br>Installation, rénovation, dépannage et mise en conformité.</p>
+                    <div class="social-links"><a href="#">f</a><a href="#">in</a><a href="#">G</a></div>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <p><a href="services.html">Électricité générale</a></p>
+                    <p><a href="services.html">Installation & Rénovation</a></p>
+                    <p><a href="services.html">Mise en conformité</a></p>
+                    <p><a href="services.html">Dépannage 24/7</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📍 218 rue Anatole Faucheux<br>45770 Saran</p>
+                    <p>📞 06 XX XX XX XX</p>
+                    <p>✉️ contact@hm-sasu.fr</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p>Lun - Ven : 8h00 - 19h00</p>
+                    <p>Samedi : 9h00 - 17h00</p>
+                    <p>Urgences : 24h/24 - 7j/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HM SASU - Tous droits réservés | <a href="mentions-legales.html" style="color: var(--accent);">Mentions légales</a> | <a href="confidentialite.html" style="color: var(--accent);">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenu.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) { navbar.classList.add('scrolled'); } else { navbar.classList.remove('scrolled'); }
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 10);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

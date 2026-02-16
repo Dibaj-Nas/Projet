@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HM SASU - Électricien professionnel à Saran. Installation, rénovation, dépannage et mise en conformité électrique.">
+    <title>HM SASU - Électricité Générale | Saran (45)</title>
+    <link rel="stylesheet" href="style/style.css">
+    <style>
+        .hero { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #2c5282 100%); display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(212,175,55,0.1)" stroke-width="0.5"/></svg>'); background-size: 100px 100px; animation: float 20s infinite linear; }
+        .hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 8rem 2rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .hero-text h1 { font-size: 3.5rem; color: var(--white); line-height: 1.2; margin-bottom: 1.5rem; animation: fadeInUp 0.8s ease; }
+        .hero-text h1 span { color: var(--accent); position: relative; }
+        .hero-text p { font-size: 1.3rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 2rem; animation: fadeInUp 0.8s ease 0.2s both; }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.4s both; }
+        .hero-visual { position: relative; animation: float 6s ease-in-out infinite; }
+        .hero-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; padding: 2rem; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: var(--shadow-medium); }
+        .hero-card h3 { color: var(--accent); font-size: 1.5rem; margin-bottom: 1rem; }
+        .hero-card ul { list-style: none; color: var(--white); }
+        .hero-card li { padding: 0.5rem 0; padding-left: 1.5rem; position: relative; }
+        .hero-card li::before { content: '⚡'; position: absolute; left: 0; color: var(--accent); }
+        .features { background: var(--white); padding: 5rem 0; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .feature-card { text-align: center; padding: 2.5rem 2rem; border-radius: 20px; background: var(--light); transition: var(--transition); border: 2px solid transparent; }
+        .feature-card:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: var(--shadow-medium); }
+        .feature-icon { width: 80px; height: 80px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; color: var(--accent); }
+        .feature-card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.3rem; }
+        .services-preview { background: var(--light); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-soft); transition: var(--transition); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-medium); }
+        .service-header { background: var(--gradient-primary); padding: 2rem; color: var(--white); position: relative; overflow: hidden; }
+        .service-header::after { content: ''; position: absolute; top: -50%; right: -50%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 70%); }
+        .service-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .service-content { padding: 2rem; }
+        .service-content h3 { color: var(--primary); margin-bottom: 1rem; }
+        .service-content p { color: var(--gray); margin-bottom: 1.5rem; }
+        .service-link { color: var(--primary); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; transition: var(--transition); }
+        .service-link:hover { color: var(--accent); gap: 1rem; }
+        .cta-section { background: var(--gradient-primary); padding: 5rem 0; text-align: center; position: relative; overflow: hidden; }
+        .cta-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="3" fill="rgba(255,255,255,0.1)"/></svg>'); background-size: 50px 50px; }
+        .cta-content { position: relative; z-index: 1; }
+        .cta-section h2 { color: var(--white); font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-section p { color: rgba(255, 255, 255, 0.9); font-size: 1.2rem; margin-bottom: 2rem; }
+        .trust-badges { background: var(--white); padding: 3rem 0; border-top: 1px solid #e2e8f0; }
+        .badges-container { display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; }
+        .badge { display: flex; align-items: center; gap: 0.5rem; color: var(--gray); font-weight: 600; }
+        .badge-icon { width: 50px; height: 50px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        @media (max-width: 768px) { .hero-content { grid-template-columns: 1fr; text-align: center; } .hero-text h1 { font-size: 2.5rem; } .hero-buttons { justify-content: center; } .hero-visual { display: none; } }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">HM<span>SASU</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+                <li><a href="contact.html" class="cta-nav">Devis gratuit</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Votre électricien <span>professionnel</span> à Saran et alentours</h1>
+                <p>Installation, rénovation, dépannage et mise en conformité électrique. Une expertise artisanale pour votre sécurité et votre confort.</p>
+                <div class="hero-buttons">
+                    <a href="contact.html" class="btn btn-primary">📞 Demander un devis</a>
+                    <a href="services.html" class="btn btn-secondary">Nos services</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <h3>⚡ Nos engagements</h3>
+                    <ul>
+                        <li>Artisan qualifié et certifié</li>
+                        <li>Devis gratuit sous 24h</li>
+                        <li>Intervention rapide 7j/7</li>
+                        <li>Garantie décennale</li>
+                        <li>Conformité normes NFC 15-100</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-badges">
+        <div class="container">
+            <div class="badges-container">
+                <div class="badge"><div class="badge-icon">🏆</div><span>Artisan qualifié</span></div>
+                <div class="badge"><div class="badge-icon">📋</div><span>Devis gratuit</span></div>
+                <div class="badge"><div class="badge-icon">⚡</div><span>Intervention rapide</span></div>
+                <div class="badge"><div class="badge-icon">🛡️</div><span>Garantie décennale</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Pourquoi choisir HM SASU ?</h2>
+                <p>Un service professionnel et personnalisé pour tous vos projets électriques</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Expertise technique</h3>
+                    <p>Plusieurs années d'expérience dans l'électricité générale, courant fort et faible.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Sécurité garantie</h3>
+                    <p>Respect strict des normes NFC 15-100 et certification des installations.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">💬</div>
+                    <h3>Conseil personnalisé</h3>
+                    <p>Accompagnement sur mesure pour choisir les solutions adaptées à vos besoins.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Réactivité</h3>
+                    <p>Intervention rapide pour vos dépannages urgents, disponible 7j/7.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-preview section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Nos services</h2>
+                <p>Des solutions complètes pour l'installation et la maintenance de vos systèmes électriques</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll">
+                    <div class="service-header">
+                        <div class="service-icon">🏠</div>
+                        <h3>Installation & Rénovation</h3>
+                    </div>
+                    <div class="service-content">
+                        <p>Installation complète pour constructions neuves ou rénovation de votre système électrique existant.</p>
+                        <a href="services.html#installation" class="service-link">En savoir plus →</a>
+                    </div>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-header">
+                        <div class="service-icon">📋</div>
+                        <h3>Mise en conformité</h3>
+                    </div>
+                    <div class="service-content">
+                        <p>Diagnostic complet et mise aux normes NFC 15-100 pour votre sécurité et vos obligations légales.</p>
+                        <a href="services.html#conformite" class="service-link">En savoir plus →</a>
+                    </div>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-header">
+                        <div class="service-icon">🔧</div>
+                        <h3>Dépannage & Maintenance</h3>
+                    </div>
+                    <div class="service-content">
+                        <p>Intervention rapide pour tout problème électrique et contrats de maintenance préventive.</p>
+                        <a href="services.html#depannage" class="service-link">En savoir plus →</a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="services.html" class="btn btn-outline">Voir tous nos services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content animate-on-scroll">
+                <h2>Besoin d'un électricien ?</h2>
+                <p>Contactez-nous dès maintenant pour un devis gratuit et sans engagement</p>
+                <a href="contact.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">📞 06 XX XX XX XX</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HM SASU</h3>
+                    <p>Votre électricien professionnel à Saran (45).<br>Installation, rénovation, dépannage et mise en conformité.</p>
+                    <div class="social-links">
+                        <a href="#">f</a><a href="#">in</a><a href="#">G</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <p><a href="services.html">Électricité générale</a></p>
+                    <p><a href="services.html">Installation & Rénovation</a></p>
+                    <p><a href="services.html">Mise en conformité</a></p>
+                    <p><a href="services.html">Dépannage 24/7</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📍 218 rue Anatole Faucheux<br>45770 Saran</p>
+                    <p>📞 06 XX XX XX XX</p>
+                    <p>✉️ contact@hm-sasu.fr</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p>Lun - Ven : 8h00 - 19h00</p>
+                    <p>Samedi : 9h00 - 17h00</p>
+                    <p>Urgences : 24h/24 - 7j/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HM SASU - Tous droits réservés | <a href="mentions-legales.html" style="color: var(--accent);">Mentions légales</a> | <a href="confidentialite.html" style="color: var(--accent);">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenu.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) { navbar.classList.add('scrolled'); } else { navbar.classList.remove('scrolled'); }
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mentions légales du site HM SASU - Électricien à Saran (45).">
+    <title>Mentions Légales - HM SASU</title>
+    <link rel="stylesheet" href="style/style.css">
+    <style>
+        .page-header { background: var(--gradient-primary); padding: 10rem 0 3rem; text-align: center; color: var(--white); }
+        .page-header h1 { font-size: 2.5rem; }
+        .legal-content { max-width: 800px; margin: 0 auto; padding: 4rem 2rem; }
+        .legal-content h2 { color: var(--primary); margin: 2rem 0 1rem; font-size: 1.5rem; }
+        .legal-content p { color: var(--gray); line-height: 1.8; margin-bottom: 1rem; }
+        .legal-content a { color: var(--primary); }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">HM<span>SASU</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+                <li><a href="contact.html" class="cta-nav">Devis gratuit</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Mentions Légales</h1>
+        </div>
+    </header>
+
+    <main class="legal-content">
+        <h2>1. Éditeur du site</h2>
+        <p><strong>HM SASU</strong><br>
+        SASU au capital de [Montant] €<br>
+        SIRET : [Numéro SIRET]<br>
+        Code APE : 4321A<br>
+        Siège social : 218 rue Anatole Faucheux, 45770 Saran<br>
+        Téléphone : 06 XX XX XX XX<br>
+        Email : contact@hm-sasu.fr<br>
+        Directeur de la publication : [Nom du gérant]</p>
+
+        <h2>2. Hébergement</h2>
+        <p>Ce site est hébergé par :<br>
+        [Nom de l'hébergeur]<br>
+        [Adresse de l'hébergeur]<br>
+        Téléphone : [Numéro]</p>
+
+        <h2>3. Propriété intellectuelle</h2>
+        <p>L'ensemble du contenu de ce site (textes, images, logos, icônes, etc.) est la propriété exclusive de HM SASU ou de ses partenaires. Toute reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable.</p>
+
+        <h2>4. Responsabilité</h2>
+        <p>HM SASU s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur ce site. Toutefois, HM SASU ne peut garantir l'exactitude, la précision ou l'exhaustivité des informations mises à disposition sur le site. L'utilisateur assume pleinement les risques liés à la consultation des informations du site.</p>
+
+        <h2>5. Cookies</h2>
+        <p>Ce site utilise des cookies techniques nécessaires à son fonctionnement. Aucun cookie publicitaire ou de traçage n'est utilisé sans votre consentement explicite.</p>
+
+        <h2>6. Droit applicable</h2>
+        <p>Les présentes mentions légales sont soumises au droit français. En cas de litige, les tribunaux français seront compétents.</p>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HM SASU</h3>
+                    <p>Votre électricien professionnel à Saran (45).</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📍 218 rue Anatole Faucheux<br>45770 Saran</p>
+                    <p>📞 06 XX XX XX XX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HM SASU - Tous droits réservés | <a href="mentions-legales.html" style="color: var(--accent);">Mentions légales</a> | <a href="confidentialite.html" style="color: var(--accent);">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenu.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+    </script>
+</body>
+</html>

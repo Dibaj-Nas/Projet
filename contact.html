@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contactez HM SASU pour un devis gratuit. Électricien à Saran (45) disponible 7j/7 pour vos projets électriques et dépannages.">
+    <title>Contact & Devis - HM SASU | Électricien Saran (45)</title>
+    <link rel="stylesheet" href="style/style.css">
+    <style>
+        .page-header { background: var(--gradient-primary); padding: 10rem 0 5rem; text-align: center; color: var(--white); position: relative; overflow: hidden; }
+        .page-header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(212,175,55,0.1)" stroke-width="0.5"/></svg>'); background-size: 100px 100px; }
+        .page-header h1 { font-size: 3rem; position: relative; z-index: 1; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; margin-top: 1rem; position: relative; z-index: 1; }
+
+        .contact-section { background: var(--light); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+
+        .contact-info h2 { color: var(--primary); font-size: 2rem; margin-bottom: 1.5rem; }
+        .contact-info > p { color: var(--gray); margin-bottom: 2rem; line-height: 1.8; }
+        .contact-cards { display: grid; gap: 1.5rem; }
+        .contact-card { background: var(--white); padding: 1.5rem; border-radius: 15px; display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow-soft); transition: var(--transition); }
+        .contact-card:hover { transform: translateX(10px); box-shadow: var(--shadow-medium); }
+        .contact-icon { width: 50px; height: 50px; background: var(--gradient-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+        .contact-card h3 { color: var(--primary); margin-bottom: 0.3rem; font-size: 1.1rem; }
+        .contact-card p, .contact-card a { color: var(--gray); text-decoration: none; font-size: 1rem; }
+        .contact-card a:hover { color: var(--accent); }
+
+        .emergency-box { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: var(--white); padding: 2rem; border-radius: 15px; margin-top: 2rem; text-align: center; }
+        .emergency-box h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .emergency-box p { opacity: 0.9; margin-bottom: 1rem; }
+        .emergency-box .btn { background: var(--white); color: #dc2626; }
+        .emergency-box .btn:hover { background: var(--accent); color: var(--dark); }
+
+        .form-container { background: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--shadow-medium); }
+        .form-container h2 { color: var(--primary); margin-bottom: 2rem; font-size: 1.8rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; color: var(--dark); font-weight: 600; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 1rem; transition: var(--transition); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .checkbox-group { display: flex; align-items: flex-start; gap: 0.5rem; }
+        .checkbox-group input { width: auto; margin-top: 0.3rem; }
+        .checkbox-group label { font-weight: normal; font-size: 0.9rem; color: var(--gray); }
+        .checkbox-group a { color: var(--primary); }
+
+        .map-section { background: var(--white); }
+        .map-container { background: var(--light); border-radius: 20px; height: 400px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--gray); margin-top: 2rem; }
+
+        .faq-section { background: var(--light); }
+        .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; }
+        .faq-item { background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow-soft); }
+        .faq-item h3 { color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .faq-item p { color: var(--gray); line-height: 1.6; }
+
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .faq-grid { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">HM<span>SASU</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+                <li><a href="contact.html" class="cta-nav active">Devis gratuit</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Contact & Devis</h1>
+            <p>Demandez votre devis gratuit ou contactez-nous pour toute question</p>
+        </div>
+    </header>
+
+    <section class="contact-section section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <h2>Parlons de votre projet</h2>
+                    <p>Que vous ayez besoin d'un devis pour une installation neuve, d'une rénovation, d'une mise en conformité ou d'un dépannage urgent, nous sommes à votre écoute. Remplissez le formulaire ou contactez-nous directement.</p>
+
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <h3>Téléphone</h3>
+                                <a href="tel:06XXXXXXXX">06 XX XX XX XX</a>
+                                <p style="font-size: 0.85rem; margin-top: 0.2rem;">Lun-Ven: 8h-19h | Sam: 9h-17h</p>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <h3>Email</h3>
+                                <a href="mailto:contact@hm-sasu.fr">contact@hm-sasu.fr</a>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <h3>Adresse</h3>
+                                <p>218 rue Anatole Faucheux<br>45770 Saran, France</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="emergency-box">
+                        <h3>🚨 Urgence électrique ?</h3>
+                        <p>Disponible 24h/24 et 7j/7 pour vos dépannages urgents</p>
+                        <a href="tel:06XXXXXXXX" class="btn">Appeler maintenant</a>
+                    </div>
+                </div>
+
+                <div class="form-container animate-on-scroll">
+                    <h2>Demande de devis gratuit</h2>
+                    <form action="#" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nom">Nom *</label>
+                                <input type="text" id="nom" name="nom" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prenom">Prénom *</label>
+                                <input type="text" id="prenom" name="prenom" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telephone">Téléphone *</label>
+                                <input type="tel" id="telephone" name="telephone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adresse">Adresse du chantier</label>
+                            <input type="text" id="adresse" name="adresse" placeholder="Numéro, rue, code postal, ville">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Type de prestation *</label>
+                            <select id="type" name="type" required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="installation">Installation neuve</option>
+                                <option value="renovation">Rénovation</option>
+                                <option value="conformite">Mise en conformité</option>
+                                <option value="depannage">Dépannage urgent</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Description de votre projet *</label>
+                            <textarea id="message" name="message" placeholder="Décrivez votre besoin en détail (surface, type de bâtiment, délais souhaités...)" required></textarea>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="consent" name="consent" required>
+                            <label for="consent">J'accepte que mes données soient utilisées pour me recontacter concernant ma demande. <a href="confidentialite.html">Politique de confidentialité</a> *</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">📤 Envoyer ma demande</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Où nous trouver</h2>
+                <p>218 rue Anatole Faucheux, 45770 Saran</p>
+            </div>
+            <div class="map-container animate-on-scroll">
+                <span style="color: var(--gray); text-align: center;">
+                    🗺️ Carte Google Maps<br>
+                    <small>Intégration iframe Google Maps possible ici</small><br><br>
+                    <strong>HM SASU</strong><br>
+                    218 rue Anatole Faucheux<br>
+                    45770 Saran
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Questions fréquentes</h2>
+                <p>Trouvez rapidement une réponse à vos questions</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item animate-on-scroll">
+                    <h3>❓ Combien coûte un devis ?</h3>
+                    <p>Chez HM SASU, tous les devis sont gratuits et sans engagement. Nous nous déplaçons pour étudier votre projet et vous établissons une proposition détaillée sous 24 à 48 heures.</p>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <h3>❓ Quels sont vos délais d'intervention ?</h3>
+                    <p>Pour les dépannages urgents, nous intervenons le jour même ou sous 24h maximum. Pour les projets d'installation ou rénovation, les délais varient selon la charge de travail, généralement entre 1 et 3 semaines.</p>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <h3>❓ Êtes-vous assurés et certifiés ?</h3>
+                    <p>Oui, HM SASU dispose d'une assurance décennale obligatoire pour tous nos travaux. Nous sommes également certifiés et habilités pour tous types d'installations électriques conformément aux normes NFC 15-100.</p>
+                </div>
+                <div class="faq-item animate-on-scroll">
+                    <h3>❓ Quelle zone couvrez-vous ?</h3>
+                    <p>Nous intervenons principalement dans le Loiret (45), notamment à Saran, Orléans, Pithiviers, Montargis et les communes environnantes. N'hésitez pas à nous contacter pour vérifier si nous couvrons votre secteur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HM SASU</h3>
+                    <p>Votre électricien professionnel à Saran (45).<br>Installation, rénovation, dépannage et mise en conformité.</p>
+                    <div class="social-links"><a href="#">f</a><a href="#">in</a><a href="#">G</a></div>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <p><a href="services.html">Électricité générale</a></p>
+                    <p><a href="services.html">Installation & Rénovation</a></p>
+                    <p><a href="services.html">Mise en conformité</a></p>
+                    <p><a href="services.html">Dépannage 24/7</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📍 218 rue Anatole Faucheux<br>45770 Saran</p>
+                    <p>📞 06 XX XX XX XX</p>
+                    <p>✉️ contact@hm-sasu.fr</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p>Lun - Ven : 8h00 - 19h00</p>
+                    <p>Samedi : 9h00 - 17h00</p>
+                    <p>Urgences : 24h/24 - 7j/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HM SASU - Tous droits réservés | <a href="mentions-legales.html" style="color: var(--accent);">Mentions légales</a> | <a href="confidentialite.html" style="color: var(--accent);">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenu.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) { navbar.classList.add('scrolled'); } else { navbar.classList.remove('scrolled'); }
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

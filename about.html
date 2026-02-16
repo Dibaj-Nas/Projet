@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez HM SASU, votre électricien artisan à Saran. Expérience, savoir-faire et engagement qualité.">
+    <title>À propos - HM SASU | Électricien Saran (45)</title>
+    <link rel="stylesheet" href="style/style.css">
+    <style>
+        .page-header { background: var(--gradient-primary); padding: 10rem 0 5rem; text-align: center; color: var(--white); position: relative; overflow: hidden; }
+        .page-header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(212,175,55,0.1)" stroke-width="0.5"/></svg>'); background-size: 100px 100px; }
+        .page-header h1 { font-size: 3rem; position: relative; z-index: 1; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; margin-top: 1rem; position: relative; z-index: 1; }
+
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 4rem; }
+        .about-text h2 { color: var(--primary); font-size: 2.2rem; margin-bottom: 1.5rem; }
+        .about-text p { color: var(--gray); margin-bottom: 1.5rem; line-height: 1.8; }
+        .about-image { position: relative; }
+        .about-image-placeholder { background: var(--gradient-primary); border-radius: 20px; height: 400px; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 5rem; box-shadow: var(--shadow-medium); position: relative; overflow: hidden; }
+        .about-image-placeholder::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(212,175,55,0.3) 0%, transparent 50%); }
+
+        .values-section { background: var(--light); }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .value-card { background: var(--white); padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: var(--shadow-soft); transition: var(--transition); border-top: 4px solid var(--accent); }
+        .value-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-medium); }
+        .value-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .value-card h3 { color: var(--primary); margin-bottom: 1rem; }
+        .value-card p { color: var(--gray); }
+
+        .stats-section { background: var(--primary); color: var(--white); padding: 4rem 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
+        .stat-item h3 { font-size: 3rem; color: var(--accent); margin-bottom: 0.5rem; }
+        .stat-item p { opacity: 0.9; }
+
+        .zone-section { background: var(--white); }
+        .zone-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .zone-map { background: var(--light); border-radius: 20px; height: 400px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--gray); }
+        .zone-list { list-style: none; }
+        .zone-list li { padding: 1rem 0; padding-left: 2rem; position: relative; color: var(--gray); font-size: 1.1rem; }
+        .zone-list li::before { content: '📍'; position: absolute; left: 0; }
+
+        @media (max-width: 768px) {
+            .about-content, .zone-content { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2rem; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">HM<span>SASU</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="about.html" class="active">À propos</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+                <li><a href="contact.html" class="cta-nav">Devis gratuit</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>À propos de HM SASU</h1>
+            <p>Votre partenaire électricité de confiance dans le Loiret</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text animate-on-scroll">
+                    <h2>Une entreprise artisanale à votre service</h2>
+                    <p>HM SASU est une entreprise d'électricité générale basée à Saran, au cœur du Loiret (45). Spécialisés dans l'installation électrique, la rénovation, la mise en conformité et le dépannage, nous mettons notre expertise au service des particuliers et des professionnels.</p>
+                    <p>Notre approche artisanale garantit un travail soigné, personnalisé et durable. Chaque projet est unique, c'est pourquoi nous prenons le temps d'écouter vos besoins et de vous proposer des solutions adaptées à votre budget et vos contraintes.</p>
+                    <p>Forts de plusieurs années d'expérience dans le secteur, nous maîtrisons tous les aspects de l'électricité : courant fort, courant faible, domotique, éclairage LED, et bien plus encore.</p>
+                    <a href="contact.html" class="btn btn-primary">Nous contacter</a>
+                </div>
+                <div class="about-image animate-on-scroll">
+                    <div class="about-image-placeholder">⚡</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Nos valeurs</h2>
+                <p>L'engagement qualité qui nous anime au quotidien</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">🛡️</div>
+                    <h3>Sécurité</h3>
+                    <p>La sécurité est notre priorité absolue. Toutes nos installations respectent strictement les normes NFC 15-100.</p>
+                </div>
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">✅</div>
+                    <h3>Conformité</h3>
+                    <p>Nous garantissons la conformité de vos installations avec les réglementations en vigueur et les certifications nécessaires.</p>
+                </div>
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">🤝</div>
+                    <h3>Sérieux</h3>
+                    <p>Devis transparents, délais respectés, propreté des chantiers et respect des engagements sont nos maîtres-mots.</p>
+                </div>
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">💡</div>
+                    <h3>Innovation</h3>
+                    <p>Nous restons à la pointe des nouvelles technologies pour vous proposer des solutions modernes et économiques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item animate-on-scroll">
+                    <h3>+10</h3>
+                    <p>Années d'expérience</p>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <h3>+500</h3>
+                    <p>Projets réalisés</p>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <h3>100%</h3>
+                    <p>Clients satisfaits</p>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <h3>24/7</h3>
+                    <p>Service d'urgence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="zone-section section">
+        <div class="container">
+            <div class="zone-content">
+                <div class="zone-info animate-on-scroll">
+                    <h2 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 1.5rem;">Zone d'intervention</h2>
+                    <p style="color: var(--gray); margin-bottom: 2rem;">Nous intervenons principalement dans le Loiret (45) et les départements limitrophes :</p>
+                    <ul class="zone-list">
+                        <li>Saran et agglomération orléanaise</li>
+                        <li>Orléans et métropole</li>
+                        <li>Pithiviers et secteur nord</li>
+                        <li>Montargis et Gâtinais</li>
+                        <li>Étampes (91) - secteur limitrophe</li>
+                        <li>Blois (41) - selon projet</li>
+                    </ul>
+                    <p style="color: var(--gray); margin-top: 2rem;">📍 Siège social : 218 rue Anatole Faucheux, 45770 Saran</p>
+                </div>
+                <div class="zone-map animate-on-scroll">
+                    <span style="color: var(--gray);">🗺️ Carte d'intervention interactive<br><small>(Intégration Google Maps possible)</small></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HM SASU</h3>
+                    <p>Votre électricien professionnel à Saran (45).<br>Installation, rénovation, dépannage et mise en conformité.</p>
+                    <div class="social-links"><a href="#">f</a><a href="#">in</a><a href="#">G</a></div>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <p><a href="services.html">Électricité générale</a></p>
+                    <p><a href="services.html">Installation & Rénovation</a></p>
+                    <p><a href="services.html">Mise en conformité</a></p>
+                    <p><a href="services.html">Dépannage 24/7</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📍 218 rue Anatole Faucheux<br>45770 Saran</p>
+                    <p>📞 06 XX XX XX XX</p>
+                    <p>✉️ contact@hm-sasu.fr</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p>Lun - Ven : 8h00 - 19h00</p>
+                    <p>Samedi : 9h00 - 17h00</p>
+                    <p>Urgences : 24h/24 - 7j/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 HM SASU - Tous droits réservés | <a href="mentions-legales.html" style="color: var(--accent);">Mentions légales</a> | <a href="confidentialite.html" style="color: var(--accent);">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenu.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) { navbar.classList.add('scrolled'); } else { navbar.classList.remove('scrolled'); }
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
